@@ -1,0 +1,213 @@
+/* ---------- Variables ---------- */
+:root {
+    --bg: #12121f;
+    --bg-alt: #1b1b2e;
+    --panel: #20203a;
+    --border: #2e2e4d;
+    --accent: #ff4d2e;
+    --accent-hover: #ff6b4a;
+    --gold: #ffcb05;
+    --text: #eaeaf5;
+    --text-dim: #a0a0b8;
+    --positive: #4ade80;
+    --negative: #f87171;
+    --radius: 12px;
+}
+
+/* ---------- Reset básico ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 12px rgba(255, 77, 46, 0.35);
+}
+
+.subtitle {
+    color: var(--text-dim);
+    font-size: 1rem;
+    margin-top: 0.4rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.2rem 1rem 0;
+    flex-wrap: wrap;
+}
+
+.tab-button {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid transparent;
+    border-bottom: 3px solid transparent;
+    padding: 0.6rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius) var(--radius) 0 0;
+    transition: all 0.2s ease;
+}
+
+.tab-button:hover { color: var(--text); background: var(--bg-alt); }
+
+.tab-button.active {
+    color: var(--gold);
+    border-bottom-color: var(--accent);
+    background: var(--bg-alt);
+}
+
+/* ---------- Contenedor de paneles ---------- */
+.tab-container {
+    flex: 1;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.tab-panel { display: none; animation: fadeIn 0.25s ease; }
+.tab-panel.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Tipografía de contenido ---------- */
+.tab-panel h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.tab-panel h3.section-title {
+    margin: 2rem 0 0.8rem;
+    color: var(--accent);
+    font-size: 1.15rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 0.6rem;
+}
+
+.lead { color: var(--text-dim); font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+.note {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: 0.8rem;
+}
+
+.placeholder {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 0.6rem;
+}
+
+/* ---------- Tarjetas (Inicio) ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+.card h3 { color: var(--gold); margin-bottom: 0.6rem; font-size: 1.05rem; }
+.card p { color: var(--text-dim); font-size: 0.95rem; }
+
+/* ---------- Lista de reglas ---------- */
+.rules-list {
+    padding-left: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.rules-list li { color: var(--text-dim); }
+.rules-list li strong { color: var(--text); }
+
+/* ---------- Tabla de puntos ---------- */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.score-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+}
+
+.score-table th,
+.score-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.score-table thead th {
+    background: var(--bg-alt);
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.score-table tbody tr:last-child td { border-bottom: none; }
+.score-table tbody tr:hover { background: var(--bg-alt); }
+
+.points-col, .score-table td:last-child { text-align: center; font-weight: 700; }
+.positive { color: var(--positive); }
+.negative { color: var(--negative); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    text-align: center;
+    padding: 1.2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    background: var(--bg-alt);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+    .tab-button { padding: 0.5rem 1rem; font-size: 0.9rem; }
+    .score-table th, .score-table td { padding: 0.6rem 0.7rem; }
+}
